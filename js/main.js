@@ -85,7 +85,7 @@ typeWriter();
       "bg-blue-500",
       "shadow-md",
       "shadow-blue-500/40",
-      "scale-110"
+      "scale-110",
     );
     dots[currentSlide].classList.add("bg-gray-600");
 
@@ -102,7 +102,7 @@ typeWriter();
       "bg-blue-500",
       "shadow-md",
       "shadow-blue-500/40",
-      "scale-110"
+      "scale-110",
     );
   }
 
@@ -144,8 +144,8 @@ typeWriter();
 
 // 2.6. Image Lightbox
 const lightboxImages = [
-  "./assets/1762421138799.jpg",
-  "./assets/IMG_20260323_180605_310.jpg",
+  "./assets/IMG_20260323_005225_575.jpg",
+  "./assets/IMG_20260323_180624_407.jpg",
   "./assets/IMG_20260323_180605_694.jpg",
 ];
 let lightboxCurrent = 0;
@@ -180,7 +180,9 @@ function lightboxGoTo(index) {
 }
 
 function lightboxPrev() {
-  lightboxGoTo((lightboxCurrent - 1 + lightboxImages.length) % lightboxImages.length);
+  lightboxGoTo(
+    (lightboxCurrent - 1 + lightboxImages.length) % lightboxImages.length,
+  );
 }
 
 function lightboxNext() {
@@ -191,21 +193,35 @@ function updateLightboxDots() {
   lightboxDots.forEach((dot, i) => {
     if (i === lightboxCurrent) {
       dot.classList.remove("bg-gray-600");
-      dot.classList.add("bg-blue-500", "shadow-md", "shadow-blue-500/40", "scale-125");
+      dot.classList.add(
+        "bg-blue-500",
+        "shadow-md",
+        "shadow-blue-500/40",
+        "scale-125",
+      );
     } else {
-      dot.classList.remove("bg-blue-500", "shadow-md", "shadow-blue-500/40", "scale-125");
+      dot.classList.remove(
+        "bg-blue-500",
+        "shadow-md",
+        "shadow-blue-500/40",
+        "scale-125",
+      );
       dot.classList.add("bg-gray-600");
     }
   });
 }
 
 // Click on carousel image to open lightbox
-const carouselImgContainer = document.getElementById("carousel-image-container");
+const carouselImgContainer = document.getElementById(
+  "carousel-image-container",
+);
 if (carouselImgContainer) {
   carouselImgContainer.addEventListener("click", () => {
     // Find which slide is currently active
-    const activeSlide = document.querySelector('.carousel-slide.opacity-100');
-    const slideIndex = activeSlide ? parseInt(activeSlide.getAttribute("data-slide"), 10) : 0;
+    const activeSlide = document.querySelector(".carousel-slide.opacity-100");
+    const slideIndex = activeSlide
+      ? parseInt(activeSlide.getAttribute("data-slide"), 10)
+      : 0;
     openImageLightbox(slideIndex);
   });
 }
@@ -401,8 +417,8 @@ projectsContainer.innerHTML = projects
             
             <div class="absolute inset-0 z-0">
                 <img src="${project.image}" alt="${
-      project.title
-    }" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-40 group-hover:opacity-30">
+                  project.title
+                }" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-40 group-hover:opacity-30">
                 <div class="absolute inset-0 bg-gradient-to-t from-black via-black/90 to-black/60"></div>
             </div>
 
@@ -426,7 +442,7 @@ projectsContainer.innerHTML = projects
                         ${project.tech
                           .map(
                             (t) =>
-                              `<span class="px-2 py-1 bg-blue-500/20 border border-blue-500/30 rounded text-xs text-blue-200">${t}</span>`
+                              `<span class="px-2 py-1 bg-blue-500/20 border border-blue-500/30 rounded text-xs text-blue-200">${t}</span>`,
                           )
                           .join("")}
                     </div>
@@ -435,7 +451,7 @@ projectsContainer.innerHTML = projects
                         ${project.highlights
                           .map(
                             (h) =>
-                              `<li class="text-xs text-gray-400 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>${h}</li>`
+                              `<li class="text-xs text-gray-400 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>${h}</li>`,
                           )
                           .join("")}
                     </ul>
@@ -550,7 +566,7 @@ try {
     particles = [];
     // Check for reduced motion preference
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     if (prefersReducedMotion) {
       return; // Skip animation for accessibility
@@ -559,7 +575,7 @@ try {
     // Better formula: considers screen area
     const particleCount = Math.min(
       Math.floor((w * h) / CONFIG.particles.areaPerParticle),
-      CONFIG.particles.maxCount
+      CONFIG.particles.maxCount,
     );
 
     for (let i = 0; i < particleCount; i++) {
