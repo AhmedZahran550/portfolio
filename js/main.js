@@ -62,8 +62,188 @@ function typeWriter() {
 }
 typeWriter();
 
+// 2.5. Profile Image Carousel
+(function initProfileCarousel() {
+  const carousel = document.getElementById("profile-carousel");
+  if (!carousel) return;
+
+  const slides = carousel.querySelectorAll(".carousel-slide");
+  const dots = carousel.querySelectorAll(".carousel-dot");
+  if (slides.length <= 1) return; // No carousel needed for single image
+
+  let currentSlide = 0;
+  let autoScrollInterval = null;
+  const INTERVAL_MS = 4000;
+
+  function goToSlide(index) {
+    // Fade out current
+    slides[currentSlide].classList.remove("opacity-100");
+    slides[currentSlide].classList.add("opacity-0");
+
+    // Update dot - deactivate current
+    dots[currentSlide].classList.remove(
+      "bg-blue-500",
+      "shadow-md",
+      "shadow-blue-500/40",
+      "scale-110"
+    );
+    dots[currentSlide].classList.add("bg-gray-600");
+
+    // Update index
+    currentSlide = index;
+
+    // Fade in new
+    slides[currentSlide].classList.remove("opacity-0");
+    slides[currentSlide].classList.add("opacity-100");
+
+    // Update dot - activate new
+    dots[currentSlide].classList.remove("bg-gray-600");
+    dots[currentSlide].classList.add(
+      "bg-blue-500",
+      "shadow-md",
+      "shadow-blue-500/40",
+      "scale-110"
+    );
+  }
+
+  function nextSlide() {
+    goToSlide((currentSlide + 1) % slides.length);
+  }
+
+  function startAutoScroll() {
+    if (autoScrollInterval) clearInterval(autoScrollInterval);
+    autoScrollInterval = setInterval(nextSlide, INTERVAL_MS);
+  }
+
+  function stopAutoScroll() {
+    if (autoScrollInterval) {
+      clearInterval(autoScrollInterval);
+      autoScrollInterval = null;
+    }
+  }
+
+  // Dot click handlers
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const index = parseInt(dot.getAttribute("data-dot"), 10);
+      if (index !== currentSlide) {
+        goToSlide(index);
+        // Reset auto-scroll timer on manual interaction
+        startAutoScroll();
+      }
+    });
+  });
+
+  // Pause on hover, resume on leave
+  carousel.addEventListener("mouseenter", stopAutoScroll);
+  carousel.addEventListener("mouseleave", startAutoScroll);
+
+  // Start auto-scroll
+  startAutoScroll();
+})();
+
+// 2.6. Image Lightbox
+const lightboxImages = [
+  "./assets/1762421138799.jpg",
+  "./assets/IMG_20260323_180605_310.jpg",
+  "./assets/IMG_20260323_180605_694.jpg",
+];
+let lightboxCurrent = 0;
+
+const imageLightbox = document.getElementById("image-lightbox");
+const lightboxImg = document.getElementById("lightbox-image");
+const lightboxDots = document.querySelectorAll(".lightbox-dot");
+
+function openImageLightbox(index) {
+  lightboxCurrent = index;
+  lightboxImg.src = lightboxImages[lightboxCurrent];
+  updateLightboxDots();
+  imageLightbox.classList.remove("hidden");
+  imageLightbox.classList.add("flex");
+  document.body.style.overflow = "hidden";
+}
+
+function closeImageLightbox() {
+  imageLightbox.classList.add("hidden");
+  imageLightbox.classList.remove("flex");
+  document.body.style.overflow = "auto";
+}
+
+function lightboxGoTo(index) {
+  lightboxCurrent = index;
+  lightboxImg.style.opacity = "0";
+  setTimeout(() => {
+    lightboxImg.src = lightboxImages[lightboxCurrent];
+    lightboxImg.style.opacity = "1";
+    updateLightboxDots();
+  }, 250);
+}
+
+function lightboxPrev() {
+  lightboxGoTo((lightboxCurrent - 1 + lightboxImages.length) % lightboxImages.length);
+}
+
+function lightboxNext() {
+  lightboxGoTo((lightboxCurrent + 1) % lightboxImages.length);
+}
+
+function updateLightboxDots() {
+  lightboxDots.forEach((dot, i) => {
+    if (i === lightboxCurrent) {
+      dot.classList.remove("bg-gray-600");
+      dot.classList.add("bg-blue-500", "shadow-md", "shadow-blue-500/40", "scale-125");
+    } else {
+      dot.classList.remove("bg-blue-500", "shadow-md", "shadow-blue-500/40", "scale-125");
+      dot.classList.add("bg-gray-600");
+    }
+  });
+}
+
+// Click on carousel image to open lightbox
+const carouselImgContainer = document.getElementById("carousel-image-container");
+if (carouselImgContainer) {
+  carouselImgContainer.addEventListener("click", () => {
+    // Find which slide is currently active
+    const activeSlide = document.querySelector('.carousel-slide.opacity-100');
+    const slideIndex = activeSlide ? parseInt(activeSlide.getAttribute("data-slide"), 10) : 0;
+    openImageLightbox(slideIndex);
+  });
+}
+
+// Keyboard navigation for lightbox
+document.addEventListener("keydown", function (event) {
+  if (!imageLightbox || imageLightbox.classList.contains("hidden")) return;
+  if (event.key === "Escape") closeImageLightbox();
+  if (event.key === "ArrowLeft") lightboxPrev();
+  if (event.key === "ArrowRight") lightboxNext();
+});
+
 // 3. Projects Data
 const projects = [
+  {
+    title: "DOVA Manufacturing Platform",
+    description:
+      "A full-stack SaaS platform for manufacturing operations management. Features real-time schedule tracking, work order lifecycle, OEE analytics, conditional status rules engine, and multi-tenant role-based access with 7 roles.",
+    tech: ["Next.js", "NestJS", "PostgreSQL", "TypeORM", "Stripe", "Docker"],
+    highlights: [
+      "Multi-tenant SaaS architecture",
+      "Conditional status rules engine",
+      "OEE analytics dashboards",
+      "Stripe subscription billing",
+    ],
+    isPrivate: true,
+    repos: [],
+    image:
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+    demos: [
+      {
+        text: "Live Demo",
+        type: "link",
+        url: "https://dovamfg.com/",
+      },
+    ],
+    detailUrl: "dova.html",
+  },
   {
     title: "Medyour Healthcare App",
     description:
