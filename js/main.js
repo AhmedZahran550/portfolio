@@ -239,13 +239,13 @@ const projects = [
   {
     title: "DOVA Manufacturing Platform",
     description:
-      "A full-stack SaaS platform for manufacturing operations management. Features real-time schedule tracking, work order lifecycle, OEE analytics, conditional status rules engine, and multi-tenant role-based access with 7 roles.",
-    tech: ["Next.js", "NestJS", "PostgreSQL", "TypeORM", "Stripe", "Docker"],
+      "Architect an enterprise SaaS platform with Next.js 16 and Nest.js. Build multi-role dashboards, OEE analytics, and a secure authentication flow using Azure MSAL SSO. Accelerate development using Gemini Conductor and Github spec-kit.",
+    tech: ["Next.js", "NestJS", "PostgreSQL", "Azure MSAL", "Stripe", "Resend", "Docker"],
     highlights: [
       "Multi-tenant SaaS architecture",
-      "Conditional status rules engine",
-      "OEE analytics dashboards",
-      "Stripe subscription billing",
+      "AI-accelerated development",
+      "OEE analytics & Real-time tracking",
+      "Stripe & Resend automated workflows",
     ],
     isPrivate: true,
     repos: [],
@@ -259,6 +259,40 @@ const projects = [
       },
     ],
     detailUrl: "dova.html",
+  },
+  {
+    title: "Campaign Portal",
+    description:
+      "A multi-tenant SaaS platform featuring high-level architectural design and complex Role-Based Access Control (RBAC). Implemented an advanced budget validation engine to handle dynamic spending rules.",
+    tech: ["Node.js", "Nest.js", "PostgreSQL", "TypeScript"],
+    highlights: [
+      "Budget Validation Engine",
+      "Complex RBAC",
+      "Multi-tenant Architecture",
+    ],
+    isPrivate: true,
+    repos: [],
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+    demos: [],
+    detailUrl: "#",
+  },
+  {
+    title: "E-Pharmacy & Craftsman Marketplace",
+    description:
+      "Developed specialized local e-commerce and healthcare compliance systems. Demonstrates a wide breadth of domain expertise across specialized local e-commerce and healthcare compliance.",
+    tech: ["Node.js", "Next.js", "PostgreSQL"],
+    highlights: [
+      "E-Commerce System",
+      "Healthcare Compliance",
+      "Specialized Local App",
+    ],
+    isPrivate: true,
+    repos: [],
+    image:
+      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+    demos: [],
+    detailUrl: "#",
   },
   {
     title: "Medyour Healthcare App",
@@ -298,9 +332,10 @@ const projects = [
   {
     title: "Learning Management System",
     description:
-      "Full-stack LMS supporting course management, student enrollment, and progress tracking with efficient data retrieval.",
-    tech: ["Next.js", "Nest.js", "Redis", "Firebase"],
+      "Full-stack LMS supporting course management, student enrollment, and progress tracking. Integrated an AI-assistant 'lab professor' utilizing Gemini and Claude workflows to answer student queries dynamically.",
+    tech: ["Next.js", "Nest.js", "Redis", "Firebase", "Gemini API", "Claude API"],
     highlights: [
+      "AI-Assistant Lab Professor",
       "40% faster response",
       "Role-based access",
       "Multi-layer caching",
@@ -332,10 +367,10 @@ const projects = [
   {
     title: "Siminds Cloud Functions",
     description:
-      "Hybrid cloud architecture leveraging Firebase Gen 2 Cloud Functions and PostgreSQL for Siminds Virtual Labs. Handles high concurrency and real-time events.",
+      "Hybrid cloud architecture leveraging Firebase Gen 2 Cloud Functions and PostgreSQL for Siminds Virtual Labs. Handles high concurrency, real-time events, and powers real-time student support in-game via AI workflows.",
     tech: ["Firebase", "GCP", "PostgreSQL", "TypeScript"],
     highlights: [
-      "Gen 2 Cloud Functions",
+      "AI Lab Assistant Workflow",
       "1000+ Concurrent Requests",
       "Hybrid Architecture",
       "Event-Driven",
