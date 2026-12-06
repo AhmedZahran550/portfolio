@@ -2,7 +2,7 @@
 const CONFIG = {
   typewriter: {
     phrases: [
-      "Backend Node.js Developer",
+      "Full Stack Developer",
       "Nest.js Expert",
       "API Architect",
       "Database Designer",
@@ -239,7 +239,7 @@ const projects = [
   {
     title: "DOVA Manufacturing Platform",
     description:
-      "Architect an enterprise SaaS platform with Next.js 16 and Nest.js. Build multi-role dashboards, OEE analytics, and a secure authentication flow using Azure MSAL SSO. Accelerate development using Gemini Conductor and Github spec-kit.",
+      "Architect an enterprise SaaS platform with Next.js 16 and Nest.js. Build multi-role dashboards, OEE analytics, and a secure authentication flow using Azure MSAL SSO.",
     tech: ["Next.js", "NestJS", "PostgreSQL", "Azure MSAL", "Stripe", "Resend", "Docker"],
     highlights: [
       "Multi-tenant SaaS architecture",
@@ -308,14 +308,6 @@ const projects = [
 
     isPrivate: false,
     repos: [
-      {
-        text: "Core Backend",
-        url: "https://github.com/AhmedZahran550/medyour-be",
-      },
-      {
-        text: "Jobs/Workers",
-        url: "https://github.com/AhmedZahran550/medyour-jobs",
-      },
     ],
     image:
       "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
@@ -343,14 +335,6 @@ const projects = [
 
     isPrivate: false,
     repos: [
-      {
-        text: "Core Backend",
-        url: "https://github.com/AhmedZahran550/labs",
-      },
-      {
-        text: "firebase-functions",
-        url: "https://github.com/AhmedZahran550/labs-firebase-functions",
-      },
     ],
     image:
       "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
@@ -381,6 +365,45 @@ const projects = [
       "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
     demos: [],
     detailUrl: "siminds-functions.html",
+  },
+  {
+    title: "TaskFlow Pro (MERN Task Manager)",
+    description:
+      "Full-stack task management app with a documented REST API, TypeScript DTOs, Mongoose schema indexes and centralized error handling, plus a React single-page client.",
+    tech: ["MongoDB", "Express", "React", "Node.js", "TypeScript"],
+    highlights: ["Personal project", "Typed REST API", "Mongoose indexing"],
+    isPrivate: false,
+    repos: [],
+    image:
+      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+    demos: [],
+    detailUrl: "https://github.com/AhmedZahran550/task-management-application",
+  },
+  {
+    title: "Shop Management System",
+    description:
+      "Shop management system on Next.js 16 with JWT authentication, Zod validation, a seeded PostgreSQL schema through TypeORM and Cloudinary image uploads.",
+    tech: ["Next.js", "TypeORM", "PostgreSQL", "JWT", "Zod", "Tailwind CSS"],
+    highlights: ["Personal project", "JWT auth", "Seeded schema"],
+    isPrivate: false,
+    repos: [],
+    image:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+    demos: [],
+    detailUrl: "https://github.com/AhmedZahran550/shop_managment",
+  },
+  {
+    title: "Real Estate Sales Platform",
+    description:
+      "Real estate sales platform built on Next.js 16 and React 19 with Supabase, JWT sessions (jose), Cloudinary image uploads, Leaflet maps and Excel file handling.",
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "Leaflet", "Cloudinary", "Tailwind CSS"],
+    highlights: ["Personal project", "Supabase backend", "Map view"],
+    isPrivate: false,
+    repos: [],
+    image:
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+    demos: [],
+    detailUrl: "https://github.com/AhmedZahran550/RealStateSales",
   },
 ];
 
