@@ -392,6 +392,19 @@ const projects = [
     demos: [],
     detailUrl: "https://github.com/AhmedZahran550/shop_managment",
   },
+  {
+    title: "Real Estate Sales Platform",
+    description:
+      "Real estate sales platform built on Next.js 16 and React 19 with Supabase, JWT sessions (jose), Cloudinary image uploads, Leaflet maps and Excel file handling.",
+    tech: ["Next.js", "React", "TypeScript", "Supabase", "Leaflet", "Cloudinary", "Tailwind CSS"],
+    highlights: ["Personal project", "Supabase backend", "Map view"],
+    isPrivate: false,
+    repos: [],
+    image:
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+    demos: [],
+    detailUrl: "https://github.com/AhmedZahran550/RealStateSales",
+  },
 ];
 
 // 4. Modal Logic (Repo & Video)
