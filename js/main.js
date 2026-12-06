@@ -2,7 +2,7 @@
 const CONFIG = {
   typewriter: {
     phrases: [
-      "Backend Node.js Developer",
+      "Full Stack Developer",
       "Nest.js Expert",
       "API Architect",
       "Database Designer",
