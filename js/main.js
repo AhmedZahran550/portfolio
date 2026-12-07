@@ -3,9 +3,9 @@ const CONFIG = {
   typewriter: {
     phrases: [
       "Full Stack Developer",
-      "Nest.js Expert",
+      "Node.js & React Developer",
+      "Nest.js & Next.js Developer",
       "API Architect",
-      "Database Designer",
     ],
     typingSpeed: 100,
     deletingSpeed: 50,
